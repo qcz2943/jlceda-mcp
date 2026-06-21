@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./build/dist",
+    "rootDir": "./src",
+    "lib": ["ES2022", "DOM"],
+    "types": ["@jlceda/pro-api-types"]
+  },
+  "include": ["src/**/*.ts"]
+}

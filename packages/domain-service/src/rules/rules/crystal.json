@@ -1,0 +1,38 @@
+[
+  {
+    "ruleId": "CRYSTAL_DISTANCE_001",
+    "name": "晶振距离 MCU 规则",
+    "category": "layout",
+    "severity": "P1",
+    "target": "pcb_component",
+    "condition": {
+      "componentType": "crystal"
+    },
+    "constraint": {
+      "maxDistanceMm": 10.0
+    },
+    "message": "晶振 {ref} 距离 MCU 过远（{measuredValue}mm），建议不超过 {maxDistanceMm}mm",
+    "fixHint": "将晶振移近 MCU 的晶振引脚，走线尽量短而直，避免穿过其他信号",
+    "enabled": true,
+    "version": "1.0.0",
+    "tags": ["crystal", "layout", "mcu"]
+  },
+  {
+    "ruleId": "CRYSTAL_TRACE_001",
+    "name": "晶振走线规则",
+    "category": "routing",
+    "severity": "P2",
+    "target": "track",
+    "condition": {
+      "netNamePattern": "^(XIN|XOUT|XTAL|OSC).*"
+    },
+    "constraint": {
+      "maxDistanceMm": 15.0
+    },
+    "message": "晶振网络 {net} 走线过长（{measuredValue}mm），建议尽量短",
+    "fixHint": "晶振走线应尽量短而直，两面铺地，避免高速信号干扰",
+    "enabled": true,
+    "version": "1.0.0",
+    "tags": ["crystal", "routing", "signal"]
+  }
+]

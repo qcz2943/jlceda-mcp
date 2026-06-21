@@ -1,0 +1,34 @@
+[
+  {
+    "ruleId": "SILK_OVER_PAD_001",
+    "name": "丝印不上焊盘规则",
+    "category": "silkscreen",
+    "severity": "P1",
+    "target": "pcb_component",
+    "condition": {},
+    "constraint": {
+      "required": true
+    },
+    "message": "器件 {ref} 的丝印可能覆盖焊盘，影响焊接",
+    "fixHint": "调整丝印位置或大小，确保丝印不覆盖焊盘区域",
+    "enabled": true,
+    "version": "1.0.0",
+    "tags": ["silkscreen", "manufacturing"]
+  },
+  {
+    "ruleId": "SILK_READABILITY_001",
+    "name": "丝印可读性规则",
+    "category": "silkscreen",
+    "severity": "P3",
+    "target": "pcb_component",
+    "condition": {},
+    "constraint": {
+      "required": true
+    },
+    "message": "器件 {ref} 的位号丝印可能过小或不可读",
+    "fixHint": "建议位号丝印字号不小于 0.8mm，方向一致便于阅读",
+    "enabled": true,
+    "version": "1.0.0",
+    "tags": ["silkscreen", "readability"]
+  }
+]

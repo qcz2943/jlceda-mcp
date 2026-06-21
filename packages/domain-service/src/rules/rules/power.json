@@ -1,0 +1,20 @@
+[
+  {
+    "ruleId": "POWER_TRACE_WIDTH_001",
+    "name": "电源走线宽度规则",
+    "category": "power_integrity",
+    "severity": "P1",
+    "target": "track",
+    "condition": {
+      "netNamePattern": "^(VCC|VDD|3V3|5V|12V|VBUS|VIN|POWER).*"
+    },
+    "constraint": {
+      "minTraceWidthMm": 0.3
+    },
+    "message": "电源网络 {net} 走线宽度 {measuredValue}mm 小于建议最小值 {minTraceWidthMm}mm",
+    "fixHint": "加粗电源走线，一般建议 0.3mm 以上，大电流场景按载流量计算",
+    "enabled": true,
+    "version": "1.0.0",
+    "tags": ["power", "trace", "width"]
+  }
+]

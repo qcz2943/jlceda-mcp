@@ -1,0 +1,41 @@
+[
+  {
+    "ruleId": "DECOUPLING_DISTANCE_001",
+    "name": "去耦电容距离规则",
+    "category": "power_integrity",
+    "severity": "P1",
+    "target": "ic_power_pin",
+    "condition": {
+      "componentType": "IC",
+      "pinType": "power"
+    },
+    "constraint": {
+      "maxDistanceMm": 3.0
+    },
+    "message": "IC {ref} 电源脚 {pin} 附近应有去耦电容，距离建议不超过 {maxDistanceMm}mm",
+    "fixHint": "添加 100nF 电容并放置到电源脚附近，同时靠近 GND 过孔",
+    "enabled": true,
+    "version": "1.0.0",
+    "tags": ["decoupling", "power", "capacitor"]
+  },
+  {
+    "ruleId": "DECOUPLING_MISSING_001",
+    "name": "去耦电容缺失规则",
+    "category": "power_integrity",
+    "severity": "P0",
+    "target": "ic_power_pin",
+    "condition": {
+      "componentType": "IC",
+      "pinType": "power"
+    },
+    "constraint": {
+      "required": true,
+      "minCount": 1
+    },
+    "message": "IC {ref} 电源脚 {pin} 缺少去耦电容",
+    "fixHint": "在 IC 每个电源引脚旁添加至少一个 100nF 去耦电容",
+    "enabled": true,
+    "version": "1.0.0",
+    "tags": ["decoupling", "power", "capacitor"]
+  }
+]

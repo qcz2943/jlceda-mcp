@@ -1,0 +1,19 @@
+{
+  "name": "@jlceda-mcp/bridge-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "嘉立创 EDA 编辑器内桥接扩展，连接 MCP Domain Service 与扩展 API",
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --no-dts --clean --outDir build/dist",
+    "dev": "tsup src/index.ts --format esm --no-dts --watch --outDir build/dist",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf build/dist"
+  },
+  "dependencies": {
+    "@jlceda-mcp/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@jlceda/pro-api-types": "^0.2.61",
+    "tsup": "^8.3.0"
+  }
+}

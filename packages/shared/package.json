@@ -1,0 +1,31 @@
+{
+  "name": "@jlceda-mcp/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./protocol": {
+      "types": "./dist/protocol.d.ts",
+      "import": "./dist/protocol.js"
+    },
+    "./project-model": {
+      "types": "./dist/project-model.d.ts",
+      "import": "./dist/project-model.js"
+    },
+    "./rule-types": {
+      "types": "./dist/rule-types.d.ts",
+      "import": "./dist/rule-types.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf dist"
+  }
+}

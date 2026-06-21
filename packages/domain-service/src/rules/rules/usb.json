@@ -1,0 +1,39 @@
+[
+  {
+    "ruleId": "USB_DIFF_PAIR_001",
+    "name": "USB 差分对等长规则",
+    "category": "signal_integrity",
+    "severity": "P1",
+    "target": "net",
+    "condition": {
+      "netNamePattern": "^(USB_D[+-]|D[+-]|USB_DM|USB_DP).*"
+    },
+    "constraint": {
+      "maxLengthMismatchMm": 0.127
+    },
+    "message": "USB 差分对 {net} 长度不匹配（差 {measuredValue}mm），建议长度差不超过 {maxLengthMismatchMm}mm (5mil)",
+    "fixHint": "通过蛇形走线补偿较短的一条，使 D+ 和 D- 长度差控制在 5mil 以内",
+    "enabled": true,
+    "version": "1.0.0",
+    "tags": ["usb", "differential", "signal_integrity"]
+  },
+  {
+    "ruleId": "USB_DIFF_PAIR_002",
+    "name": "USB 差分对存在性规则",
+    "category": "signal_integrity",
+    "severity": "P0",
+    "target": "net",
+    "condition": {
+      "netNamePattern": "^(USB_D[+-]|D[+-]|USB_DM|USB_DP).*"
+    },
+    "constraint": {
+      "required": true,
+      "minCount": 2
+    },
+    "message": "USB 差分对应包含 D+ 和 D- 两条网络，当前只找到 {measuredValue} 条",
+    "fixHint": "检查 USB 接口的 D+ 和 D- 网络命名是否正确",
+    "enabled": true,
+    "version": "1.0.0",
+    "tags": ["usb", "differential"]
+  }
+]
